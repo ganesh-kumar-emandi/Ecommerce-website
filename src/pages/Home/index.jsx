@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "../../components/Navbar.jsx";
-import { ProductCard } from "../../components/ProductCard.jsx";
-import { Filters } from "../../components/Filters.jsx";
+import { ProductCard } from "../../components/productCard.jsx";
 import { getAllProducts } from "../../api/getAllProducts.js";
 
 export const Home = () => {
@@ -71,50 +70,30 @@ export const Home = () => {
     <>
       <Navbar />
 
-      <main className="bg-gray-100 min-h-screen">
-        <div className="max-w-7xl mx-auto px-5 py-8 flex gap-8">
+      <main style={{ background: "#e3f2fd", minHeight: "100vh" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "32px 20px" }}>
 
-          {/* Sidebar */}
-          <div className="w-72 shrink-0">
-            <Filters
-              categories={categories}
-              search={search}
-              setSearch={setSearch}
-              selectedCategory={selectedCategory}
-              onCategoryClick={setSelectedCategory}
-              price={price}
-              setPrice={setPrice}
-              sort={sort}
-              setSort={setSort}
-              clearFilters={clearFilters}
-            />
+          <h2 style={{ textAlign: "center", fontSize: "26px", fontWeight: "700", color: "#111", marginBottom: "28px" }}>
+            Choose your one get more!
+          </h2>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "24px" }}>
+
+            {filteredProducts.length ? (
+              filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                />
+              ))
+            ) : (
+              <div style={{ gridColumn: "1/-1", textAlign: "center", color: "#666", fontSize: "18px" }}>
+                No Products Found
+              </div>
+            )}
+
           </div>
 
-          {/* Products */}
-          <section className="flex-1">
-
-            <h2 className="text-3xl font-bold mb-6">
-              Explore Products
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-
-              {filteredProducts.length ? (
-                filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
-                ))
-              ) : (
-                <div className="col-span-full text-center text-gray-600 text-xl">
-                  No Products Found
-                </div>
-              )}
-
-            </div>
-
-          </section>
         </div>
       </main>
     </>
