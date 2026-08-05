@@ -1,39 +1,52 @@
-import { useCart } from "../../context/cart-context.jsx";
-import { getTotalCartAmount } from "../../utils/getTotalCartAmount.js";
+import React from "react";
+import { useCart } from "../context/cart-context.jsx";
+import { getTotalCartAmount } from "../utils/getTotalCartAmount.js";
 
 export const PriceDetails = () => {
-    const { cart } = useCart();
+  const { cart } = useCart();
 
-    const totalAmount = getTotalCartAmount(cart);
-    const deliveryCharge = 49;
-    const finalAmount = totalAmount + deliveryCharge;
+  const totalAmount = getTotalCartAmount(cart);
+  const deliveryCharge = cart.length > 0 ? 49 : 0;
+  const totalItems = cart.reduce(
+    (total, item) => total + (item.quantity || 1),
+    0
+  );
+  const finalAmount = totalAmount + deliveryCharge;
 
-    return (
-        <div className="w-[300px] price-details-container d-flex direction-column gap">
-            <h3 className="text-lg font-bold">Price Details</h3>
+  return (
+    <div className="w-full max-w-sm bg-white rounded-lg shadow-lg p-6">
+      <h2 className="text-xl font-bold border-b pb-3">
+        PRICE DETAILS
+      </h2>
 
-            <div className="flex justify-between">
-                <p>Price ({cart.length}) items</p>
-                <p>₹ {totalAmount}</p>
-            </div>
+      <div className="flex justify-between mt-4">
+        <span>
+          Price ({totalItems} {totalItems === 1 ? "item" : "items"})
+        </span>
+        <span>₹{totalAmount}</span>
+      </div>
 
-            <div className="flex justify-between">
-                <p>Delivery Charge</p>
-                <p>₹ {deliveryCharge}</p>
-            </div>
+      <div className="flex justify-between mt-3">
+        <span>Delivery Charges</span>
+        <span className="text-green-600">
+          {deliveryCharge === 0 ? "FREE" : `₹${deliveryCharge}`}
+        </span>
+      </div>
 
-            <hr />
+      <hr className="my-4" />
 
-            <div className="flex justify-between font-bold">
-                <p>Total Amount</p>
-                <p>₹ {finalAmount}</p>
-            </div>
+      <div className="flex justify-between text-lg font-bold">
+        <span>Total Amount</span>
+        <span>₹{finalAmount}</span>
+      </div>
 
-            <div>
-                <button className="button btn-primary">
-                    Place Order
-                </button>
-            </div>
-        </div>
-    );
+      <button
+        className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition"
+      >
+        Place Order
+      </button>
+    </div>
+  );
 };
+
+export default PriceDetails;
