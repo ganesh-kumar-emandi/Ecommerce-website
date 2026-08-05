@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/cart-context.jsx";
 import { useLogin } from "../context/login-context.jsx";
+import "../styles/Navbar.css";
 
 export const Navbar = () => {
   const navigate = useNavigate();
@@ -24,35 +25,56 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md">
-      <div className="max-w-7xl mx-auto h-16 px-6 flex items-center justify-between">
+    <header className="navbar-header">
+      <nav className="navbar">
 
         {/* Logo */}
-        <h1
+        <div
+          className="navbar-logo"
           onClick={() => navigate("/")}
-          className="text-3xl font-bold text-blue-600 cursor-pointer"
         >
           ShopIt
-        </h1>
-
-        {/* Search */}
-        <div className="flex-1 mx-10 hidden md:block">
-          <input
-            type="text"
-            placeholder="Search for products..."
-            className="w-full rounded-full border border-gray-300 px-5 py-2 outline-none focus:ring-2 focus:ring-blue-500"
-          />
         </div>
 
-        {/* Icons */}
-        <div className="flex items-center gap-6">
+        {/* Navigation Links */}
+        <ul className="navbar-links">
+          <li>
+            <button
+              className="navbar-link"
+              onClick={() => navigate("/")}
+            >
+              All
+            </button>
+          </li>
+
+          <li>
+            <button className="navbar-link">
+              Electronics
+            </button>
+          </li>
+
+          <li>
+            <button className="navbar-link">
+              Clothes
+            </button>
+          </li>
+
+          <li>
+            <button className="navbar-link">
+              Furniture
+            </button>
+          </li>
+        </ul>
+
+        {/* Right Section */}
+        <div className="navbar-actions">
 
           {/* Wishlist */}
           <button
             onClick={() => navigate("/wishlist")}
-            className="relative"
+            className="navbar-action-btn"
           >
-            <span className="material-symbols-outlined text-3xl hover:text-red-500">
+            <span className="material-symbols-outlined">
               favorite
             </span>
           </button>
@@ -60,36 +82,37 @@ export const Navbar = () => {
           {/* Cart */}
           <button
             onClick={() => navigate("/cart")}
-            className="relative"
+            className="navbar-action-btn"
           >
-            <span className="material-symbols-outlined text-3xl hover:text-blue-600">
+            <span className="material-symbols-outlined">
               shopping_cart
             </span>
 
             {cart.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs h-5 w-5 rounded-full flex items-center justify-center">
+              <span className="cart-badge">
                 {cart.length}
               </span>
             )}
           </button>
 
           {/* Account */}
-          <div className="relative">
+          <div className="account-menu">
             <button
+              className="navbar-action-btn"
               onClick={() =>
                 setIsAccountDropdownOpen(!isAccountDropDownOpen)
               }
             >
-              <span className="material-symbols-outlined text-3xl hover:text-blue-600">
+              <span className="material-symbols-outlined">
                 account_circle
               </span>
             </button>
 
             {isAccountDropDownOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border">
+              <div className="account-dropdown">
                 <button
                   onClick={onLoginClick}
-                  className="block w-full text-left px-4 py-3 hover:bg-gray-100"
+                  className="dropdown-item"
                 >
                   {token ? "Logout" : "Login"}
                 </button>
@@ -98,7 +121,8 @@ export const Navbar = () => {
           </div>
 
         </div>
-      </div>
+
+      </nav>
     </header>
   );
 };

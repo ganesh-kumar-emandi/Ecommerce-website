@@ -1,0 +1,17 @@
+.navs{
+    color: rgb(4, 4, 4);
+}
+.navs:hover{
+    border-bottom: 2px solid black;
+    padding: 2px;
+}
+.bar{
+    display: flex;
+    flex-direction: row;
+}
+.ele{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-evenly;
+    align-items: center;
+}

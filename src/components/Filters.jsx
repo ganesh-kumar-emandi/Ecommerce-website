@@ -1,5 +1,7 @@
 import { SearchBar } from "./SearchBar";
 
+// Filters component renders the sidebar filter controls used on the product listing page.
+// It receives current filter state and callback handlers from the parent page.
 export const Filters = ({
   categories,
   search,
@@ -15,32 +17,21 @@ export const Filters = ({
   return (
     <aside className="w-72 bg-white rounded-2xl shadow-lg p-6 sticky top-24 h-fit">
 
-      {/* Title */}
+      {/* Sidebar header */}
       <h2 className="text-2xl font-bold text-gray-800 mb-6 border-b pb-3">
         Filters
       </h2>
 
-      {/* Search */}
+      {/* Search input section */}
       <div className="mb-8">
-        <h3 className="text-lg font-semibold mb-3">
-          Search
-        </h3>
-
-        <SearchBar
-          search={search}
-          setSearch={setSearch}
-        />
+        <h3 className="text-lg font-semibold mb-3">Search</h3>
+        <SearchBar search={search} setSearch={setSearch} />
       </div>
 
-      {/* Categories */}
+      {/* Categories filter section */}
       <div className="mb-8">
-
-        <h3 className="text-lg font-semibold mb-3">
-          Categories
-        </h3>
-
+        <h3 className="text-lg font-semibold mb-3">Categories</h3>
         <div className="space-y-3">
-
           {categories.map((category) => (
             <label
               key={category.id}
@@ -53,28 +44,19 @@ export const Filters = ({
                 onChange={() => onCategoryClick(category.name)}
                 className="accent-blue-600"
               />
-
               {category.name}
-
             </label>
           ))}
-
         </div>
-
       </div>
 
-      {/* Price */}
+      {/* Price slider section */}
       <div className="mb-8">
-
-        <h3 className="text-lg font-semibold mb-3">
-          Maximum Price
-        </h3>
-
+        <h3 className="text-lg font-semibold mb-3">Maximum Price</h3>
         <div className="flex justify-between text-sm text-gray-500 mb-2">
           <span>₹0</span>
           <span>₹1000</span>
         </div>
-
         <input
           type="range"
           min="0"
@@ -83,22 +65,13 @@ export const Filters = ({
           onChange={(e) => setPrice(Number(e.target.value))}
           className="w-full accent-blue-600"
         />
-
-        <div className="text-center mt-2 font-semibold text-blue-600">
-          ₹ {price}
-        </div>
-
+        <div className="text-center mt-2 font-semibold text-blue-600">₹ {price}</div>
       </div>
 
-      {/* Sort */}
+      {/* Sort by price section */}
       <div className="mb-8">
-
-        <h3 className="text-lg font-semibold mb-3">
-          Sort By Price
-        </h3>
-
+        <h3 className="text-lg font-semibold mb-3">Sort By Price</h3>
         <div className="space-y-3">
-
           <label className="flex items-center gap-3 cursor-pointer">
             <input
               type="radio"
@@ -107,10 +80,8 @@ export const Filters = ({
               onChange={() => setSort("LOW_TO_HIGH")}
               className="accent-blue-600"
             />
-
             Low → High
           </label>
-
           <label className="flex items-center gap-3 cursor-pointer">
             <input
               type="radio"
@@ -119,22 +90,18 @@ export const Filters = ({
               onChange={() => setSort("HIGH_TO_LOW")}
               className="accent-blue-600"
             />
-
             High → Low
           </label>
-
         </div>
-
       </div>
 
-      {/* Clear */}
+      {/* Clear filters action */}
       <button
         onClick={clearFilters}
         className="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-semibold transition"
       >
         Clear Filters
       </button>
-
     </aside>
   );
 };
